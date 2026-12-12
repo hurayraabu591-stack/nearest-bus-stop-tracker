@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.wrangler/
+ngrok.yml
+ngrok.exe
+.DS_Store
+*.log
+
+# Tool/editor artifacts (may contain account info or local state)
+.freebuff/
+.cloud-attachments/

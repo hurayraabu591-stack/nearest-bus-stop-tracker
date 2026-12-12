@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live location</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="viewer">
+  <main class="viewer__main">
+    <header class="viewer__header">
+      <h1 class="viewer__title">Live location</h1>
+      <p class="viewer__status" id="view-status" aria-live="polite">Connecting...</p>
+    </header>
+
+    <div id="map" class="viewer__map"></div>
+    <p class="viewer__detail" id="view-detail"></p>
+  </main>
+
+  <script src="view.js"></script>
+</body>
+</html>

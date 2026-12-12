@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congress Day Transport — Nearest Bus Stop</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>Get to Daffodil Smart City</h1>
+      <p class="app__subtitle">Six routes, all stops. Type a place name, or use live location, to find the closest stop.</p>
+    </header>
+
+    <form class="search" id="search-form" novalidate>
+      <label class="field">
+        <span class="field__label">Search by place name</span>
+        <input class="field__input" id="place-input" name="place" type="text"
+               autocomplete="off" placeholder="e.g. Birulia, or a Maps link"
+               aria-describedby="place-status">
+      </label>
+      <ul class="places" id="place-list" aria-label="Place results" hidden></ul>
+      <p class="search__status" id="place-status" aria-live="polite"></p>
+
+      <p class="search__maps" id="maps-row" hidden>
+        <a class="search__maps-link" id="maps-link" href="#" target="_blank"
+           rel="noopener">Find this name on Google Maps</a>
+        <span class="search__maps-hint">Then copy the Maps link or the coordinates here.</span>
+      </p>
+
+      <input type="hidden" id="lat-input" name="lat" value="">
+      <input type="hidden" id="lon-input" name="lon" value="">
+
+      <p class="search__error" id="error" role="alert" hidden></p>
+
+      <button class="button" type="submit">Search</button>
+
+      <button class="button button--geo" type="button" id="geo-btn"
+              aria-describedby="geo-status">
+        📍 Get My Location
+      </button>
+      <p class="search__status" id="geo-status" aria-live="polite"></p>
+
+      <div class="search__actions">
+        <button class="button button--live" type="button" id="live-btn"
+                aria-pressed="false">
+          📡 Live tracking
+        </button>
+        <button class="button button--share" type="button" id="share-btn">
+          🔗 Share location
+        </button>
+      </div>
+
+      <section class="share" id="share-box" hidden>
+        <p class="share__label">Send this link to another person:</p>
+        <input class="share__link" id="share-link" type="text" readonly
+               aria-label="Share link">
+        <div class="share__actions">
+          <button class="button button--copy" type="button" id="copy-btn">Copy link</button>
+          <button class="button button--stop" type="button" id="stop-share-btn">Stop sharing</button>
+        </div>
+        <p class="share__status" id="share-status" aria-live="polite"></p>
+      </section>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" hidden>
+      <p class="result__label">Nearest stop</p>
+      <h2 class="result__name" id="result-name"></h2>
+      <p class="result__distance" id="result-distance"></p>
+      <p class="result__note" id="result-note" hidden></p>
+    </section>
+
+    <div id="map" class="map"></div>
+    <p class="map__hint" id="gps-text" aria-live="polite" hidden></p>
+
+    <section class="routes">
+      <h2 class="routes__title">Bus routes</h2>
+      <p class="routes__hint">Tap a route to see all stops. "To DSC" and "From DSC" show both directions.</p>
+      <p class="routes__status" id="route-status" aria-live="polite"></p>
+      <div class="routes__list" id="route-list"></div>
+    </section>
+
+    <section class="stops">
+      <h2 class="stops__title">All stops</h2>
+      <p class="stops__hint">Distances are by road. The app picks the stop with the shortest road route.</p>
+      <ul class="stops__list" id="stop-list"></ul>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
