@@ -1,0 +1,19 @@
+# Cloudflare Worker with Static Assets.
+# worker.js is the entry point. It serves ./site and answers the /api/ routes.
+
+name = "congress-day-transport"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+# The static frontend in ./site is served through env.ASSETS.fetch().
+[assets]
+directory = "./site"
+binding = "ASSETS"
+not_found_handling = "none"
+
+# D1 database for the share links (binding name must stay "DB").
+# Put the id from `npx wrangler d1 create congress-day-transport` here.
+[[d1_databases]]
+binding = "DB"
+database_name = "congress-day-transport"
+database_id = "79235b57-1f4f-42df-8dd9-0d28acf268f0"
